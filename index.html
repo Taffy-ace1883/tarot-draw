@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
+    <meta name="referrer" content="no-referrer">
     <title>塔罗占卜 - 专业牌阵版</title>
     <style>
         * { box-sizing: border-box; user-select: none; }
@@ -91,6 +92,8 @@
             color: #1e1a2f;
             box-shadow: inset 0 0 0 1px rgba(255, 245, 215, 0.8), 0 8px 18px rgba(0, 0, 0, 0.3);
             transition: transform 0.2s;
+            cursor: pointer;
+            perspective: 1000px;
         }
         .card-result:hover { transform: translateY(-5px); }
         .position-name {
@@ -120,12 +123,75 @@
             text-align: left;
             margin-top: 10px;
         }
+        /* 翻牌动画相关样式 */
+        .card-inner {
+            position: relative;
+            width: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .card-result.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+        .card-front, .card-back {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .card-front {
+            transform: rotateY(180deg);
+        }
+        .card-back {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(145deg, #2a1e3c, #1a1228);
+            border-radius: 32px;
+            border: 2px solid #f3c950;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+        .card-back::before {
+            content: "✨";
+            font-size: 4rem;
+            margin-bottom: 10px;
+        }
+        .card-back::after {
+            content: "塔罗牌";
+            font-size: 1rem;
+            color: #f3c950;
+            font-weight: bold;
+        }
+        .card-front, .card-back {
+            width: 100%;
+            border-radius: 32px;
+        }
+        .card-front {
+            background: #fef7e8;
+            padding: 16px;
+        }
         .card-image img {
             width: 150px;
             border-radius: 16px;
             margin: 10px auto;
             display: block;
             box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+        /* 覆盖原有的直接显示样式 */
+        .card-result {
+            min-height: 400px;
+            position: relative;
+        }
+        .card-front .position-name,
+        .card-front .card-name,
+        .card-front .orientation,
+        .card-front .meaning {
+            display: block;
         }
         .reset-btn {
             background: #4a3b6e;
@@ -142,13 +208,14 @@
             .spread-result { grid-template-columns: 1fr; }
             .draw-btn { width: 90%; font-size: 1.5rem; }
             .card-image img { width: 120px; }
+            .card-back::before { font-size: 3rem; }
         }
     </style>
 </head>
 <body>
 <div class="tarot-container">
     <h1>✨ 心灵塔罗 ✨</h1>
-    <div class="sub">选择牌阵 · 无重复专业占卜</div>
+    <div class="sub">点击牌背翻牌 · 感受神秘启示</div>
     <div class="spread-selector" id="spreadSelector">
         <div class="spread-btn" data-spread="single">🔮 单张牌</div>
         <div class="spread-btn" data-spread="three">📜 三张牌（时间之箭）</div>
@@ -157,16 +224,15 @@
     <button class="draw-btn" id="drawBtn">✨ 开始占卜 ✨</button>
     <div id="resultArea"></div>
     <button class="reset-btn" id="resetBtn">清空 / 重新开始</button>
-    <footer>正位 🌟 · 逆位 ⚡ ｜ 每次牌阵内牌不重复</footer>
+    <footer>正位 🌟 · 逆位 ⚡ ｜ 点击牌背查看启示</footer>
 </div>
 
 <script>
-// 图片基础路径 - 使用 raw.githubusercontent.com 获取真实图片
-const IMG_BASE = "https://cdn.jsdelivr.net/gh/Taffy-ace1883/tarot-draw/tarot-image/";
+// 图片基础路径
+const IMG_BASE = "https://gitee.com/yulingsun/tarot-draw/raw/main/tarot-image/";
 
-// 完整78张塔罗牌数据
+// 完整78张塔罗牌数据（保持不变）
 const tarots = [
-    // 大阿卡纳 22张
     { name: "愚者", img: "0愚人.png", meaningUp: "新的开始、冒险、自由、天真、自发性", meaningDown: "鲁莽、轻率、愚蠢、逃避、漫无目的" },
     { name: "魔术师", img: "1魔术师.png", meaningUp: "创造力、技巧、自信、资源、意志力", meaningDown: "欺骗、无能、犹豫、操纵、浪费才华" },
     { name: "女祭司", img: "2女祭司.png", meaningUp: "直觉、神秘、内在智慧、静默、潜意识", meaningDown: "压抑、肤浅、焦虑、秘密揭露、冷淡" },
@@ -189,8 +255,6 @@ const tarots = [
     { name: "太阳", img: "19太阳.png", meaningUp: "快乐、成功、活力、积极、光明", meaningDown: "悲伤、挫折、延迟、消极、过度乐观" },
     { name: "审判", img: "20审判.png", meaningUp: "重生、觉醒、召唤、宽恕、升华", meaningDown: "自我怀疑、拒绝召唤、拖延、恐惧改变" },
     { name: "世界", img: "21世界.png", meaningUp: "完成、圆满、成就、旅行、整合", meaningDown: "未完成、缺乏闭合、延迟、空虚" },
-
-    // 权杖牌组
     { name: "权杖王牌", img: "权杖1.png", meaningUp: "新行动、创造、灵感、开始、能量", meaningDown: "延迟、受阻、缺乏动力、计划延误" },
     { name: "权杖二", img: "权杖2.png", meaningUp: "计划、决定、探索、进步、选择", meaningDown: "恐惧未知、犹豫、停滞、计划受阻" },
     { name: "权杖三", img: "权杖3.png", meaningUp: "展望、领导力、扩张、贸易、远见", meaningDown: "延误、合作问题、眼光短浅、障碍" },
@@ -205,8 +269,6 @@ const tarots = [
     { name: "权杖骑士", img: "权杖骑士.png", meaningUp: "行动、冒险、冲动、激情、旅程", meaningDown: "鲁莽、急躁、分歧、中断、缺乏方向" },
     { name: "权杖王后", img: "权杖王后.png", meaningUp: "自信、活力、吸引力、独立、热情", meaningDown: "嫉妒、占有欲、情绪化、缺乏自信" },
     { name: "权杖国王", img: "权杖国王.png", meaningUp: "领导力、远见、成熟、热情、力量", meaningDown: "专制、急躁、苛刻、缺乏远见" },
-
-    // 圣杯牌组
     { name: "圣杯王牌", img: "圣杯1.png", meaningUp: "新感情、直觉、丰盛、爱、喜悦", meaningDown: "感情受阻、空虚、失落、创意枯竭" },
     { name: "圣杯二", img: "圣杯2.png", meaningUp: "连接、吸引力、和谐、恋爱、友谊", meaningDown: "失衡、误解、分离、信任破裂" },
     { name: "圣杯三", img: "圣杯3.png", meaningUp: "庆祝、友谊、社区、聚会、团结", meaningDown: "过度放纵、八卦、孤独、三角关系" },
@@ -221,8 +283,6 @@ const tarots = [
     { name: "圣杯骑士", img: "圣杯骑士.png", meaningUp: "浪漫、魅力、理想主义、邀请、优雅", meaningDown: "情绪化、幻想破灭、欺骗、逃避" },
     { name: "圣杯王后", img: "圣杯王后.png", meaningUp: "直觉、同情、疗愈、敏感、温柔", meaningDown: "情绪勒索、过度敏感、依赖、控制" },
     { name: "圣杯国王", img: "圣杯国王.png", meaningUp: "慈悲、掌控、外交、平衡、智慧", meaningDown: "压抑、情绪操控、冷漠、无能" },
-
-    // 宝剑牌组
     { name: "宝剑王牌", img: "宝剑1.png", meaningUp: "突破、清晰、力量、真相、决心", meaningDown: "混乱、无力、残酷、被压倒、逃避" },
     { name: "宝剑二", img: "宝剑2.png", meaningUp: "僵局、逃避、拒绝面对、犹豫", meaningDown: "放下防卫、面对真相、选择" },
     { name: "宝剑三", img: "宝剑3.png", meaningUp: "心碎、悲伤、失落、背叛、痛苦", meaningDown: "治愈、宽恕、释放痛苦、恢复" },
@@ -237,8 +297,6 @@ const tarots = [
     { name: "宝剑骑士", img: "宝剑骑士.png", meaningUp: "冲动、快速行动、直接、直言不讳", meaningDown: "鲁莽、破坏、急躁、冲突升级" },
     { name: "宝剑王后", img: "宝剑王后.png", meaningUp: "独立、清晰、敏锐、公正、成熟", meaningDown: "冷酷、讽刺、刻薄、孤立、偏见" },
     { name: "宝剑国王", img: "宝剑国王.png", meaningUp: "智慧、权威、理性、真相、领导", meaningDown: "专制、残忍、操纵、不合理判断" },
-
-    // 星币牌组
     { name: "星币王牌", img: "星币1.png", meaningUp: "新财务、机会、繁荣、富足、务实", meaningDown: "损失、贪婪、错过机会、匮乏" },
     { name: "星币二", img: "星币2.png", meaningUp: "平衡、适应、多任务、灵活性、波动", meaningDown: "失衡、压力、失控、财务焦虑" },
     { name: "星币三", img: "星币3.png", meaningUp: "团队、合作、技能、工匠精神、初成", meaningDown: "挫败、无法合作、质量差、混乱" },
@@ -255,7 +313,6 @@ const tarots = [
     { name: "星币国王", img: "星币国王.png", meaningUp: "富足、成功、商业头脑、可靠", meaningDown: "贪婪、物质主义、控制、风险回避" }
 ];
 
-// 牌阵配置
 const spreads = {
     single: { name: "单张牌", positions: [{ id: 0, name: "今日指引 / 核心提示" }] },
     three: { name: "三张牌（时间之箭）", positions: [
@@ -271,17 +328,17 @@ const spreads = {
 };
 
 let currentSpread = "single";
+let currentResults = []; // 存储当前的抽牌结果，用于翻牌
+
 const spreadBtns = document.querySelectorAll('.spread-btn');
 const drawBtn = document.getElementById('drawBtn');
 const resultArea = document.getElementById('resultArea');
 const resetBtn = document.getElementById('resetBtn');
 
-// 创建牌堆
 function createDeck() {
     return tarots.map(card => ({ ...card }));
 }
 
-// 抽一张牌
 function drawCardFromDeck(deck) {
     if (deck.length === 0) throw new Error("牌堆已空");
     const idx = Math.floor(Math.random() * deck.length);
@@ -292,11 +349,11 @@ function drawCardFromDeck(deck) {
         name: card.name,
         img: card.img,
         orientation: isReversed ? "逆位 ⚡" : "正位 🌟",
-        meaning: isReversed ? card.meaningDown : card.meaningUp
+        meaning: isReversed ? card.meaningDown : card.meaningUp,
+        isReversed: isReversed
     };
 }
 
-// 执行抽牌阵
 function drawSpread(spreadType) {
     const positions = spreads[spreadType].positions;
     const deck = createDeck();
@@ -308,37 +365,65 @@ function drawSpread(spreadType) {
     return results;
 }
 
-// 渲染结果 - 清理后的干净版本
-function renderSpread(results) {
+// 渲染牌背（初始状态）
+function renderCardBacks(results) {
     let html = `<div class="spread-result">`;
-    for (const res of results) {
-        const imgUrl = IMG_BASE + res.card.img;
+    for (let i = 0; i < results.length; i++) {
         html += `
-            <div class="card-result">
-                <div class="position-name">${res.positionName}</div>
-                <div class="card-image">
-                    <img src="${imgUrl}" alt="${res.card.name}" style="width:150px; border-radius:16px; margin:10px auto; display:block;" 
-                         onerror="this.onerror=null; this.parentElement.innerHTML='<div style=\\'padding:20px;font-size:60px;text-align:center;\\'>🃟</div>'">
+            <div class="card-result" data-index="${i}">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <!-- 正面内容稍后通过JS填充 -->
+                    </div>
+                    <div class="card-back"></div>
                 </div>
-                <div class="card-name">📌 ${res.card.name}</div>
-                <div class="orientation">${res.card.orientation}</div>
-                <div class="meaning">💬 ${res.card.meaning}</div>
             </div>
         `;
     }
     html += `</div>`;
     resultArea.innerHTML = html;
+    
+    // 存储正面HTML，等翻牌时再渲染
+    for (let i = 0; i < results.length; i++) {
+        const res = results[i];
+        const imgUrl = IMG_BASE + res.card.img;
+        const imgRotateStyle = res.card.orientation === "逆位 ⚡" ? "transform: rotate(180deg);" : "";
+        const frontHtml = `
+            <div class="position-name">${res.positionName}</div>
+            <div class="card-image">
+                <img src="${imgUrl}" alt="${res.card.name}" style="width:150px; border-radius:16px; margin:10px auto; display:block; ${imgRotateStyle}" 
+                     onerror="this.onerror=null; this.parentElement.innerHTML='<div style=\\'padding:20px;font-size:60px;text-align:center;\\'>🃟</div>'">
+            </div>
+            <div class="card-name">📌 ${res.card.name}</div>
+            <div class="orientation">${res.card.orientation}</div>
+            <div class="meaning">💬 ${res.card.meaning}</div>
+        `;
+        
+        const cardElement = document.querySelector(`.card-result[data-index="${i}"]`);
+        if (cardElement) {
+            const frontDiv = cardElement.querySelector('.card-front');
+            if (frontDiv) frontDiv.innerHTML = frontHtml;
+            
+            // 绑定点击翻牌事件
+            cardElement.addEventListener('click', function onClick() {
+                this.classList.add('flipped');
+                // 移除事件监听，防止重复翻牌
+                this.removeEventListener('click', onClick);
+            });
+        }
+    }
+}
+
+function performReading() {
+    currentResults = drawSpread(currentSpread);
+    renderCardBacks(currentResults);
 }
 
 function resetDisplay() {
     resultArea.innerHTML = `<div style="background:#fef7e8; border-radius:48px; padding:40px 20px; text-align:center;">
-        <h3>🔮 选择牌阵，开始占卜</h3><p>单张牌快速指引 · 三张牌解读过去现在未来 · 凯尔特十字深度分析</p>
+        <h3>🔮 选择牌阵，开始占卜</h3><p>点击牌背翻牌 · 感受神秘启示</p>
     </div>`;
-}
-
-function performReading() {
-    const results = drawSpread(currentSpread);
-    renderSpread(results);
+    currentResults = [];
 }
 
 function setActiveSpread(spreadType) {
@@ -349,12 +434,10 @@ function setActiveSpread(spreadType) {
     resetDisplay();
 }
 
-// 绑定事件
 spreadBtns.forEach(btn => btn.addEventListener('click', () => setActiveSpread(btn.dataset.spread)));
 drawBtn.addEventListener('click', performReading);
 resetBtn.addEventListener('click', resetDisplay);
 
-// 初始化
 setActiveSpread('single');
 </script>
 </body>
