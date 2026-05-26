@@ -155,17 +155,16 @@
             border: 2px solid #f3c950;
             box-shadow: 0 8px 20px rgba(0,0,0,0.3);
         }
-        .card-back::before {
-            content: "✨";
-            font-size: 4rem;
-            margin-bottom: 10px;
-        }
-        .card-back::after {
-            content: "塔罗牌";
-            font-size: 1rem;
-            color: #f3c950;
-            font-weight: bold;
-        }
+        .card-back {
+    background-image: url('https://gitee.com/yulingsun/tarot-draw/raw/main/tarot-image/acetaffy.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+.card-back::before,
+.card-back::after {
+    display: none;
+}
         .card-front, .card-back {
             width: 100%;
             border-radius: 32px;
