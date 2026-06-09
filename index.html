@@ -172,6 +172,10 @@
             box-shadow: 0 0 15px rgba(243,201,80,0.5);
         }
         
+<<<<<<< HEAD
+=======
+        /* 洗牌选牌区 */
+>>>>>>> e6598e9f68c36fe6beed8302277b48f47036493d
         .shuffle-area {
             background: rgba(0, 0, 0, 0.55);
             border-radius: 48px;
@@ -197,6 +201,10 @@
             font-size: 0.9rem;
             border: 1px solid #f3c950;
         }
+<<<<<<< HEAD
+=======
+        /* 选牌提示区域 */
+>>>>>>> e6598e9f68c36fe6beed8302277b48f47036493d
         .selection-prompt {
             background: rgba(0, 0, 0, 0.7);
             border-radius: 40px;
@@ -207,11 +215,16 @@
             border-right: 4px solid #f3c950;
         }
         .selection-prompt .current-need {
+<<<<<<< HEAD
             font-size: 1.1rem;
+=======
+            font-size: 1.2rem;
+>>>>>>> e6598e9f68c36fe6beed8302277b48f47036493d
             font-weight: bold;
             color: #f3c950;
         }
         .selection-prompt .position-meaning {
+<<<<<<< HEAD
             font-size: 0.85rem;
             color: #e0d6b0;
             margin-top: 6px;
@@ -221,6 +234,22 @@
             grid-template-columns: repeat(auto-fill, minmax(65px, 75px));
             gap: 10px;
             max-height: 380px;
+=======
+            font-size: 0.9rem;
+            color: #e0d6b0;
+            margin-top: 6px;
+        }
+        .selection-prompt .next-hint {
+            font-size: 0.8rem;
+            color: #aaa;
+            margin-top: 8px;
+        }
+        .card-pool {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(70px, 80px));
+            gap: 10px;
+            max-height: 420px;
+>>>>>>> e6598e9f68c36fe6beed8302277b48f47036493d
             overflow-y: auto;
             padding: 12px;
             background: rgba(0, 0, 0, 0.3);
@@ -239,7 +268,11 @@
         .pool-card {
             background: linear-gradient(145deg, #2a1e3c, #1a1228);
             border: 1px solid #f3c950;
+<<<<<<< HEAD
             border-radius: 12px;
+=======
+            border-radius: 14px;
+>>>>>>> e6598e9f68c36fe6beed8302277b48f47036493d
             aspect-ratio: 2 / 3;
             display: flex;
             flex-direction: column;
@@ -248,7 +281,11 @@
             cursor: pointer;
             transition: 0.2s ease;
             text-align: center;
+<<<<<<< HEAD
             padding: 6px 3px;
+=======
+            padding: 8px 4px;
+>>>>>>> e6598e9f68c36fe6beed8302277b48f47036493d
             box-shadow: 0 4px 8px rgba(0,0,0,0.3);
         }
         .pool-card:hover {
@@ -263,6 +300,7 @@
             cursor: default;
             opacity: 0.8;
         }
+<<<<<<< HEAD
         .card-symbol {
             font-size: 2rem;
             filter: drop-shadow(0 2px 4px black);
@@ -274,6 +312,22 @@
             font-weight: 500;
             background: rgba(0,0,0,0.5);
             padding: 2px 6px;
+=======
+        .pool-card.selected:hover {
+            transform: none;
+        }
+        .card-symbol {
+            font-size: 2.4rem;
+            filter: drop-shadow(0 2px 4px black);
+        }
+        .card-number {
+            font-size: 0.7rem;
+            color: #f3e0b0;
+            margin-top: 8px;
+            font-weight: 500;
+            background: rgba(0,0,0,0.5);
+            padding: 2px 8px;
+>>>>>>> e6598e9f68c36fe6beed8302277b48f47036493d
             border-radius: 20px;
         }
         
@@ -292,29 +346,48 @@
             box-shadow: 0 5px 0 #a47c1a;
             transition: 0.08s linear;
         }
+<<<<<<< HEAD
         .draw-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #a47c1a; }
+=======
+        .draw-btn:active { transform: translateY(4px); box-shadow: 0 3px 0 #a47c1a; }
+>>>>>>> e6598e9f68c36fe6beed8302277b48f47036493d
         
         .reset-btn {
             background: #4a3b6e;
             border: none;
             display: block;
+<<<<<<< HEAD
             margin: 20px auto 10px;
+=======
+            margin: 30px auto 10px;
+>>>>>>> e6598e9f68c36fe6beed8302277b48f47036493d
             padding: 8px 25px;
             border-radius: 40px;
             color: white;
             cursor: pointer;
         }
         
+<<<<<<< HEAD
+=======
+        /* 结果展示区 */
+>>>>>>> e6598e9f68c36fe6beed8302277b48f47036493d
         .spread-result {
             display: grid;
             gap: 20px;
             margin-top: 20px;
         }
         .spread-result.multi-card {
+<<<<<<< HEAD
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
         }
         .spread-result.multi-card .card-result {
             min-height: 400px;
+=======
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        }
+        .spread-result.multi-card .card-result {
+            min-height: 420px;
+>>>>>>> e6598e9f68c36fe6beed8302277b48f47036493d
             aspect-ratio: auto;
         }
         .spread-result.single-card {
@@ -323,7 +396,11 @@
             align-items: center;
         }
         .spread-result.single-card .card-result {
+<<<<<<< HEAD
             max-width: 300px;
+=======
+            max-width: 320px;
+>>>>>>> e6598e9f68c36fe6beed8302277b48f47036493d
             width: 100%;
             aspect-ratio: 2 / 3.5;
         }
@@ -331,7 +408,11 @@
         .card-result {
             background: #fef7e8;
             border-radius: 20px;
+<<<<<<< HEAD
             padding: 14px;
+=======
+            padding: 16px;
+>>>>>>> e6598e9f68c36fe6beed8302277b48f47036493d
             text-align: center;
             color: #1e1a2f;
             box-shadow: inset 0 0 0 1px rgba(255, 245, 215, 0.8), 0 8px 18px rgba(0, 0, 0, 0.3);
@@ -345,11 +426,16 @@
         .card-result:hover { transform: translateY(-5px); }
         
         .position-name {
+<<<<<<< HEAD
             font-size: 0.9rem;
+=======
+            font-size: 1rem;
+>>>>>>> e6598e9f68c36fe6beed8302277b48f47036493d
             font-weight: bold;
             color: #a5532b;
             border-bottom: 2px solid #ecd9c6;
             display: inline-block;
+<<<<<<< HEAD
             margin-bottom: 8px;
             padding: 0 6px;
         }
@@ -368,6 +454,26 @@
             line-height: 1.35;
             background: #fff3e0;
             padding: 8px;
+=======
+            margin-bottom: 10px;
+            padding: 0 8px;
+        }
+        .card-name { font-size: 1.3rem; font-weight: 800; margin: 6px 0; color: #4b2a1a; }
+        .orientation {
+            display: inline-block;
+            background: #ead5b2;
+            padding: 3px 14px;
+            border-radius: 40px;
+            font-weight: bold;
+            margin: 6px 0;
+            font-size: 0.85rem;
+        }
+        .meaning {
+            font-size: 0.8rem;
+            line-height: 1.35;
+            background: #fff3e0;
+            padding: 10px;
+>>>>>>> e6598e9f68c36fe6beed8302277b48f47036493d
             border-radius: 20px;
             text-align: left;
             margin-top: 8px;
@@ -396,7 +502,11 @@
         .card-front {
             transform: rotateY(180deg);
             background: #fef7e8;
+<<<<<<< HEAD
             padding: 14px;
+=======
+            padding: 16px;
+>>>>>>> e6598e9f68c36fe6beed8302277b48f47036493d
             display: flex;
             flex-direction: column;
             overflow-y: auto;
@@ -412,19 +522,30 @@
         }
         .card-back::before {
             content: "🃟";
+<<<<<<< HEAD
             font-size: 3rem;
+=======
+            font-size: 3.5rem;
+>>>>>>> e6598e9f68c36fe6beed8302277b48f47036493d
             opacity: 0.8;
         }
         .card-back::after {
             content: "✨ 塔罗 ✨";
+<<<<<<< HEAD
             font-size: 0.65rem;
             color: #f3c950;
             margin-top: 8px;
+=======
+            font-size: 0.7rem;
+            color: #f3c950;
+            margin-top: 10px;
+>>>>>>> e6598e9f68c36fe6beed8302277b48f47036493d
         }
         .card-image {
             display: flex;
             justify-content: center;
             align-items: center;
+<<<<<<< HEAD
             margin: 6px 0;
         }
         .card-image img {
@@ -433,11 +554,22 @@
             height: auto;
             max-height: 170px;
             border-radius: 12px;
+=======
+            margin: 8px 0;
+        }
+        .card-image img {
+            width: auto;
+            max-width: 130px;
+            height: auto;
+            max-height: 200px;
+            border-radius: 14px;
+>>>>>>> e6598e9f68c36fe6beed8302277b48f47036493d
             display: block;
             box-shadow: 0 4px 12px rgba(0,0,0,0.2);
             transition: transform 0.3s ease;
         }
         .single-card .card-image img {
+<<<<<<< HEAD
             max-width: 130px;
             max-height: 200px;
         }
@@ -453,10 +585,35 @@
             .card-number { font-size: 0.5rem; }
             .spread-result.single-card .card-result { max-width: 260px; }
             .card-image img { max-width: 90px; }
+=======
+            max-width: 150px;
+            max-height: 230px;
+        }
+        .multi-card .card-image img {
+            max-width: 120px;
+            max-height: 180px;
+        }
+        
+        footer { font-size: 0.7rem; text-align: center; margin-top: 20px; color: #aaa9ce; }
+        
+        @media (max-width: 700px) {
+            .draw-btn { width: 90%; font-size: 1.5rem; }
+            .card-pool { grid-template-columns: repeat(auto-fill, minmax(60px, 65px)); }
+            .card-symbol { font-size: 1.8rem; }
+            .card-number { font-size: 0.55rem; }
+            .spread-result.single-card .card-result { max-width: 280px; }
+            .multi-card .card-image img { max-width: 100px; }
+            .single-card .card-image img { max-width: 120px; }
+            .card-name { font-size: 1.1rem; }
+            .meaning { font-size: 0.7rem; }
+            .spread-result.multi-card .card-result { min-height: 380px; }
+            .selection-prompt .current-need { font-size: 1rem; }
+>>>>>>> e6598e9f68c36fe6beed8302277b48f47036493d
         }
     </style>
 </head>
 <body>
+<<<<<<< HEAD
 <div class="app-layout">
     <!-- 历史记录侧边栏 -->
     <div class="history-sidebar">
@@ -498,6 +655,36 @@
             <footer>正位 🌟 · 逆位 ⚡ ｜ 点击牌背查看启示 | 历史记录自动保存</footer>
         </div>
     </div>
+=======
+<div class="tarot-container">
+    <h1>✨ 心灵塔罗 ✨</h1>
+    <div class="sub">洗牌 · 按顺序选牌 · 翻牌启示</div>
+    <div class="spread-selector" id="spreadSelector">
+        <div class="spread-btn" data-spread="single">🔮 单张牌</div>
+        <div class="spread-btn" data-spread="three">📜 三张牌（时间之箭）</div>
+        <div class="spread-btn" data-spread="celtic">⚜️ 凯尔特十字</div>
+    </div>
+    
+    <!-- 洗牌选牌区 -->
+    <div id="shuffleArea" class="shuffle-area" style="display: none;">
+        <div class="shuffle-header">
+            <span>🎴 洗牌完成 · 请按顺序选牌 🎴</span>
+            <span class="selected-count" id="selectedCountText">已选 0 张</span>
+        </div>
+        <!-- 选牌提示区域 -->
+        <div id="selectionPrompt" class="selection-prompt">
+            <div class="current-need" id="currentNeedText">请选择第 1 张牌</div>
+            <div class="position-meaning" id="positionMeaningText"></div>
+            <div class="next-hint" id="nextHintText"></div>
+        </div>
+        <div id="cardPool" class="card-pool"></div>
+    </div>
+    
+    <button class="draw-btn" id="drawBtn">✨ 开始洗牌 ✨</button>
+    <div id="resultArea"></div>
+    <button class="reset-btn" id="resetBtn">清空 / 重新开始</button>
+    <footer>正位 🌟 · 逆位 ⚡ ｜ 点击牌背查看启示</footer>
+>>>>>>> e6598e9f68c36fe6beed8302277b48f47036493d
 </div>
 
 <script>
@@ -601,6 +788,7 @@ const spreads = {
 // ============ 历史记录管理 ============
 let currentSpread = "single";
 let shuffledDeck = [];
+<<<<<<< HEAD
 let selectedIndices = [];
 let requiredCount = 1;
 let currentResultData = null;  // 存储当前占卜结果，用于保存历史
@@ -699,6 +887,29 @@ function shuffleArray(arr) {
     return arr;
 }
 
+=======
+let selectedIndices = [];      // 按顺序存储选中的牌索引
+let requiredCount = 1;
+
+const spreadBtns = document.querySelectorAll('.spread-btn');
+const drawBtn = document.getElementById('drawBtn');
+const resultArea = document.getElementById('resultArea');
+const resetBtn = document.getElementById('resetBtn');
+const shuffleAreaDiv = document.getElementById('shuffleArea');
+const selectedCountSpan = document.getElementById('selectedCountText');
+const currentNeedText = document.getElementById('currentNeedText');
+const positionMeaningText = document.getElementById('positionMeaningText');
+const nextHintText = document.getElementById('nextHintText');
+
+function shuffleArray(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+}
+
+>>>>>>> e6598e9f68c36fe6beed8302277b48f47036493d
 function shuffleDeck() {
     let deck = tarots.map(card => ({
         card: { ...card },
@@ -707,6 +918,7 @@ function shuffleDeck() {
     return shuffleArray(deck);
 }
 
+<<<<<<< HEAD
 function updateSelectionPrompt() {
     const nextIndex = selectedIndices.length;
     const positions = spreads[currentSpread].positions;
@@ -819,10 +1031,29 @@ function renderCardBacks(results, spreadType = currentSpread) {
                 this.classList.add('flipped');
                 this.removeEventListener('click', onClick);
             });
+=======
+// 更新选牌提示（根据当前应该选第几张）
+function updateSelectionPrompt() {
+    const nextIndex = selectedIndices.length;
+    const positions = spreads[currentSpread].positions;
+    
+    if (nextIndex < requiredCount) {
+        currentNeedText.innerText = `🎴 请选择第 ${nextIndex + 1} 张牌 🎴`;
+        positionMeaningText.innerText = `【${positions[nextIndex].name}】`;
+        if (nextIndex + 1 < requiredCount) {
+            nextHintText.innerText = `选完后自动进入下一张（共 ${requiredCount} 张）`;
+        } else {
+            nextHintText.innerText = `选完这张后自动完成选牌`;
+>>>>>>> e6598e9f68c36fe6beed8302277b48f47036493d
         }
+    } else {
+        currentNeedText.innerText = `✅ 选牌完成！`;
+        positionMeaningText.innerText = `点击下方按钮查看启示`;
+        nextHintText.innerText = ``;
     }
 }
 
+<<<<<<< HEAD
 function generateReading() {
     if (selectedIndices.length !== requiredCount) {
         alert(`请按顺序选完 ${requiredCount} 张牌`);
@@ -871,6 +1102,177 @@ document.getElementById('resetBtn').addEventListener('click', () => {
 });
 
 document.getElementById('clearHistoryBtn').addEventListener('click', clearAllHistory);
+=======
+function updateSelectedCount() {
+    if (selectedCountSpan) {
+        selectedCountSpan.innerText = `已选 ${selectedIndices.length} / ${requiredCount} 张`;
+    }
+    updateSelectionPrompt();
+}
+
+// 选牌完成后的回调
+function onSelectionComplete() {
+    // 自动生成占卜结果
+    generateReading();
+    shuffleAreaDiv.style.display = 'none';
+}
+
+// 渲染洗牌区
+function renderShuffleArea() {
+    const poolDiv = document.getElementById('cardPool');
+    if (!poolDiv) return;
+    poolDiv.innerHTML = '';
+    shuffledDeck.forEach((_, idx) => {
+        const cardDiv = document.createElement('div');
+        cardDiv.className = 'pool-card';
+        cardDiv.setAttribute('data-card-index', idx);
+        cardDiv.innerHTML = `<div class="card-symbol">🃟</div><div class="card-number">第 ${idx + 1} 张</div>`;
+        
+        // 检查是否已被选中
+        const isSelected = selectedIndices.includes(idx);
+        if (isSelected) {
+            cardDiv.classList.add('selected');
+        }
+        
+        cardDiv.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const alreadySelected = selectedIndices.includes(idx);
+            const currentNeed = selectedIndices.length;
+            
+            // 如果已经选够数量，不能再选
+            if (selectedIndices.length >= requiredCount) {
+                alert(`选牌已完成！请点击「完成选牌」查看启示`);
+                return;
+            }
+            
+            // 如果这张牌已经被选了，不能重复选
+            if (alreadySelected) {
+                alert(`这张牌已经被选过了，请选择其他牌`);
+                return;
+            }
+            
+            // 按顺序添加
+            selectedIndices.push(idx);
+            cardDiv.classList.add('selected');
+            updateSelectedCount();
+            
+            // 检查是否选完
+            if (selectedIndices.length === requiredCount) {
+                // 自动完成
+                onSelectionComplete();
+            }
+        });
+        poolDiv.appendChild(cardDiv);
+    });
+    updateSelectedCount();
+}
+
+function resetSelection() {
+    selectedIndices = [];
+    updateSelectedCount();
+    // 重新渲染洗牌区以清除高亮
+    if (shuffleAreaDiv.style.display === 'block') {
+        renderShuffleArea();
+    }
+}
+
+function setActiveSpread(spreadType) {
+    currentSpread = spreadType;
+    spreadBtns.forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.spread === spreadType);
+    });
+    requiredCount = spreads[spreadType].positions.length;
+    resetSelection();
+    shuffleAreaDiv.style.display = 'none';
+    resultArea.innerHTML = `<div style="background:#fef7e8; border-radius:48px; padding:40px 20px; text-align:center;">
+        <h3>🔮 点击「开始洗牌」</h3><p>洗牌后，请按顺序从牌背中凭直觉选牌</p>
+        <p style="font-size:0.85rem; margin-top:10px;">✨ 第一张代表「${spreads[spreadType].positions[0].name}」</p>
+        ${spreadType !== 'single' ? `<p style="font-size:0.85rem;">📌 请严格按照顺序选牌，顺序即解读顺序</p>` : ''}
+    </div>`;
+}
+
+function renderCardBacks(results) {
+    const isSingle = currentSpread === 'single';
+    const resultClass = isSingle ? 'spread-result single-card' : 'spread-result multi-card';
+    
+    let html = `<div class="${resultClass}">`;
+    for (let i = 0; i < results.length; i++) {
+        html += `<div class="card-result" data-index="${i}"><div class="card-inner"><div class="card-front"></div><div class="card-back"></div></div></div>`;
+    }
+    html += `</div>`;
+    resultArea.innerHTML = html;
+    
+    for (let i = 0; i < results.length; i++) {
+        const res = results[i];
+        const imgUrl = IMG_BASE + res.card.img;
+        const imgRotate = res.card.orientation === "逆位 ⚡" ? "transform: rotate(180deg);" : "";
+        const frontHtml = `
+            <div class="position-name">${res.positionName}</div>
+            <div class="card-image">
+                <img src="${imgUrl}" alt="${res.card.name}" style="max-width:100%; border-radius:14px; margin:0 auto; display:block; ${imgRotate}" onerror="this.onerror=null; this.style.display='none'; this.parentElement.innerHTML='<div style=\\'font-size:60px; text-align:center;\\'>🃟</div>'">
+            </div>
+            <div class="card-name">📌 ${res.card.name}</div>
+            <div class="orientation">${res.card.orientation}</div>
+            <div class="meaning">💬 ${res.card.meaning}</div>
+        `;
+        const cardElement = document.querySelector(`.card-result[data-index="${i}"]`);
+        if (cardElement) {
+            const frontDiv = cardElement.querySelector('.card-front');
+            if (frontDiv) frontDiv.innerHTML = frontHtml;
+            cardElement.addEventListener('click', function onClick() {
+                this.classList.add('flipped');
+                this.removeEventListener('click', onClick);
+            });
+        }
+    }
+}
+
+function generateReading() {
+    if (selectedIndices.length !== requiredCount) {
+        alert(`请按顺序选完 ${requiredCount} 张牌`);
+        return false;
+    }
+    const positions = spreads[currentSpread].positions;
+    const results = [];
+    // 注意：selectedIndices 已经是按选牌顺序存储的
+    for (let i = 0; i < selectedIndices.length; i++) {
+        const item = shuffledDeck[selectedIndices[i]];
+        results.push({
+            positionName: positions[i].name,
+            card: {
+                name: item.card.name,
+                img: item.card.img,
+                orientation: item.isReversed ? "逆位 ⚡" : "正位 🌟",
+                meaning: item.isReversed ? item.card.meaningDown : item.card.meaningUp
+            }
+        });
+    }
+    renderCardBacks(results);
+    return true;
+}
+
+drawBtn.addEventListener('click', () => {
+    shuffledDeck = shuffleDeck();
+    resetSelection();
+    shuffleAreaDiv.style.display = 'block';
+    renderShuffleArea();
+    resultArea.innerHTML = `<div style="background:#fef7e8; border-radius:48px; padding:40px; text-align:center;">
+        <h3>🎴 洗牌完成！</h3>
+        <p>请按顺序从下方牌背中点击选择 ${requiredCount} 张牌</p>
+        <p style="font-size:0.85rem; margin-top:10px;">✨ 第1张代表「${spreads[currentSpread].positions[0].name}」</p>
+        ${currentSpread !== 'single' ? `<p style="font-size:0.85rem;">📌 顺序非常重要，请凭直觉依次选择</p>` : ''}
+    </div>`;
+});
+
+resetBtn.addEventListener('click', () => {
+    resetSelection();
+    shuffleAreaDiv.style.display = 'none';
+    setActiveSpread(currentSpread);
+    shuffledDeck = [];
+});
+
+spreadBtns.forEach(btn => btn.addEventListener('click', () => setActiveSpread(btn.dataset.spread)));
+>>>>>>> e6598e9f68c36fe6beed8302277b48f47036493d
 
 document.querySelectorAll('.spread-btn').forEach(btn => {
     btn.addEventListener('click', () => setActiveSpread(btn.dataset.spread));
